@@ -268,6 +268,72 @@ body.en-menu #tabs{ display:none; }
 /* Letra Chakra Petch (como FisicApp) */
 body, button, input, select, textarea{ font-family:"Chakra Petch", system-ui, -apple-system, "Segoe UI", sans-serif; }
 h1, h2, h3, .num, .brand, .hub-t, .mod-t, .caja-n, .tile .num{ font-family:"Chakra Petch", sans-serif !important; }
+/* ===== Estilo "Tablero" (inspirado en FisicApp) ===== */
+:root{ --ink:#16201b; --shd:4px 4px 0 var(--ink); --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; --grid:#d3e6da; }
+:root[data-theme="dark"]{ --ink:#000; --grid:#232a33; }
+body{ background-color:var(--bg); background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size:24px 24px; background-attachment:fixed; }
+h3{ font-family:var(--mono) !important; text-transform:uppercase; letter-spacing:.08em; font-size:.74rem; color:var(--dim); }
+.topbar{ border-bottom:3px solid var(--ink); }
+.brand-ico{ border:2px solid var(--ink); }
+.tabs button{ border-radius:999px; border:2px solid transparent; }
+.tabs button.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+:root[data-theme="dark"] .tabs button.active{ background:var(--primary); color:#10141a; }
+.tabs button.tab-back{ border:2px solid var(--ink); color:var(--text); }
+.card{ border:2.5px solid var(--ink); border-radius:16px; box-shadow:var(--shd); }
+.tile, .mod{ border:2.5px solid var(--ink); border-radius:14px; box-shadow:3px 3px 0 var(--ink); }
+.modal{ border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink); }
+.btn{ border:2px solid var(--ink); border-radius:999px; box-shadow:0 2px 0 var(--ink); }
+.btn.ghost{ border-color:transparent; box-shadow:none; }
+.btn:active, .mod:active, .hub-mod:active{ transform:translate(2px,2px); box-shadow:none; }
+.chip, .sync-chip{ border:1.5px solid var(--ink); }
+input, select, textarea{ border:2px solid var(--ink); }
+.caja{ border:2.5px solid var(--ink); box-shadow:var(--shd); }
+/* Pantalla principal */
+.mono-l{ font-family:var(--mono); text-transform:uppercase; letter-spacing:.1em; font-size:.74rem; color:var(--dim); margin:2px 2px 12px; }
+.hub{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:16px !important; }
+@media (max-width:760px){ .hub{ grid-template-columns:1fr !important; } }
+.hub-mod{ flex-direction:row !important; align-items:center !important; justify-content:flex-start !important; text-align:left !important; gap:16px !important; min-height:0 !important; padding:16px !important; border:2.5px solid var(--ink) !important; border-radius:16px !important; box-shadow:var(--shd) !important; background:var(--card) !important; }
+.hub-ico{ width:60px; height:60px; flex:none; border:2.5px solid var(--ink); border-radius:14px; display:flex !important; align-items:center; justify-content:center; margin:0 !important; font-size:0 !important; }
+.hub-ico svg{ width:32px; height:32px; stroke:#fff; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.hub-ico.g{ background:#2E7553; } .hub-ico.b{ background:#2a68d1; } .hub-ico.y{ background:#ffcf33; } .hub-ico.y svg{ stroke:#16201b; } .hub-ico.v{ background:#7b4bc4; }
+.hub-tx{ display:flex; flex-direction:column; min-width:0; }
+.hub-no{ font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; color:var(--dim); }
+.hub-t{ font-size:1.35rem !important; font-weight:700 !important; color:var(--text) !important; line-height:1.15; }
+.hub-s{ font-size:.86rem !important; }
+.hub-ks{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.hub-k, .hub-ks .chip{ margin:0 !important; font-size:.76rem !important; font-weight:700; border:1.5px solid var(--ink); background:var(--card) !important; border-radius:999px; padding:3px 10px !important; color:var(--text); }
+.hub-ks .chip.r{ background:#fde7e7 !important; color:#7a1a1a; } .hub-ks .chip.a{ background:#fff4c9 !important; color:#5a4300; }
+/* Barra inferior */
+#barra{ position:fixed; left:0; right:0; bottom:0; z-index:30; background:#2E7553; border-top:3px solid var(--ink); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+#barra .in{ max-width:980px; margin:0 auto; display:flex; gap:10px; align-items:center; }
+#barra .home{ width:52px; height:52px; flex:none; border-radius:50%; background:#16201b; border:3px solid #fff; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+#barra .home svg{ width:24px; height:24px; stroke:#fff; fill:none; stroke-width:2.4; stroke-linejoin:round; }
+#barra .pill{ flex:1; height:46px; border-radius:999px; border:2.5px solid #16201b; font-family:var(--mono); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; color:#16201b; cursor:pointer; box-shadow:0 3px 0 #16201b; }
+#barra .pill.p1{ background:#7cc0f5; } #barra .pill.p2{ background:#ffcf33; }
+#barra .pill:active, #barra .home:active{ transform:translateY(2px); box-shadow:none; }
+body{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+#toasts{ bottom:calc(92px + env(safe-area-inset-bottom)) !important; }
+@media print{ #barra{ display:none !important; } body{ background:#fff !important; } }
+/* Calendario */
+.cal-nav{ display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.cal-nav b{ font-size:1.15rem; min-width:150px; text-align:center; }
+.cal-g{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:5px; }
+.cal-h{ font-family:var(--mono); font-size:.7rem; text-transform:uppercase; text-align:center; color:var(--dim); padding:2px 0; }
+.cal-c{ min-height:64px; border:1.5px solid var(--border); border-radius:10px; background:var(--card); color:var(--text); padding:4px; display:flex; flex-direction:column; align-items:flex-start; gap:2px; cursor:pointer; font:inherit; text-align:left; min-width:0; overflow:hidden; }
+.cal-c.vacia{ border:none; background:transparent; cursor:default; }
+.cal-c.con{ border-color:var(--ink); }
+.cal-c.hoy .cal-n{ background:#ffcf33; color:#16201b; border-radius:999px; padding:0 6px; border:1.5px solid var(--ink); }
+.cal-c.sel{ border:2.5px solid var(--ink); box-shadow:2px 2px 0 var(--ink); background:var(--primary-light); }
+.cal-n{ font-weight:700; font-size:.85rem; }
+.cal-lab{ display:block; width:100%; color:#fff; font-size:.62rem; font-weight:700; border-radius:4px; padding:1px 3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cal-dots{ display:flex; gap:3px; margin-top:auto; }
+.cal-dots i, .cal-f i{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+.cal-ley{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.cal-f{ display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--border); background:var(--card); color:var(--dim); border-radius:999px; padding:4px 10px; font:inherit; font-size:.78rem; font-weight:600; cursor:pointer; opacity:.55; }
+.cal-f.on{ border-color:var(--ink); color:var(--text); opacity:1; }
+.cal-it{ align-items:center; }
+.cal-bar{ width:5px; align-self:stretch; border-radius:3px; flex:none; margin-right:4px; }
+@media (max-width:520px){ .cal-c{ min-height:54px; } .cal-lab{ display:none; } }
 </style>
 </head>
 <body>
@@ -289,11 +355,13 @@ h1, h2, h3, .num, .brand, .hub-t, .mod-t, .caja-n, .tile .num{ font-family:"Chak
     <button type="button" data-tab="actas" data-mod="actas">📄 Actas</button>
     <button type="button" data-tab="tareas" data-mod="actas">✅ Tareas</button>
     <button type="button" data-tab="avisos" data-mod="avisos">📢 Avisos</button>
+    <button type="button" data-tab="calendario" data-mod="avisos">📅 Calendario</button>
     <button type="button" data-tab="portal">🪪 Portal</button>
     <button type="button" data-tab="ajustes">⚙️ Ajustes</button>
   </nav>
 </header>
 <main id="view"></main>
+<nav id="barra" aria-label="Accesos rápidos"><div class="in"><button type="button" class="home" data-act="go" data-tab="menu" aria-label="Módulos"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-5h-6v5H4z"/></svg></button><button type="button" class="pill p1" data-act="sync-now">Sincronizar</button><button type="button" class="pill p2" data-act="go" data-tab="ajustes">Ajustes</button></div></nav>
 <div id="modalRoot"></div>
 <div id="toasts" aria-live="polite"></div>
 <div id="printArea"></div>
@@ -302,7 +370,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 </script>
 <script>
-const APP_VERSION = "20261128143918";
+const APP_VERSION = "20261128144256";
 'use strict';
 /* =====================================================================
    CUOTAS SINDICALES — administración de cuotas y deuda de socios
@@ -1266,18 +1334,33 @@ VIEWS.menu = function(){
   const abiertas = live('tareas').filter(t=> t.estado !== 'cumplida');
   const vencidas = abiertas.filter(t=> t.plazo && t.plazo < todayISO()).length;
   const actSub = `${live('actas').length} acta(s) · ${abiertas.length} tarea(s) abierta(s)`;
-  return `<div class="hub">
+  const IC = {
+    fin: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.2c-.5-.9-1.5-1.4-2.6-1.4-1.6 0-2.7.8-2.7 2 0 2.8 5.5 1.4 5.5 4.3 0 1.2-1.2 2.1-2.8 2.1-1.2 0-2.2-.5-2.7-1.4M12 6.2v1.6M12 16.2v1.6"/></svg>',
+    doc: '<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6M9.5 8.8h2.5"/></svg>',
+    meg: '<svg viewBox="0 0 24 24"><path d="M4 10v4h3l8 4V6l-8 4H4z"/><path d="M7 14l1.5 5h2.5l-1-4.5M18.5 9.5a3.5 3.5 0 010 5"/></svg>',
+    cal: '<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 13.5h2M14 13.5h2M8 16.8h2"/></svg>',
+  };
+  let soc = 0, deuda = 0;
+  try{ const r = resumenGeneral(); soc = r.activos; deuda = r.deudaTotal; }catch(e){}
+  const hoyIso = todayISO();
+  const nHoy = calItems(hoyIso, hoyIso).length;
+  const pa = live('avisos').filter(a=> a.fecha && a.fecha >= hoyIso).sort((a, b)=> a.fecha.localeCompare(b.fecha))[0];
+  return `<div class="mono-l">● Datos al día · elige un módulo</div><div class="hub">
     <button type="button" class="hub-mod" data-act="abrir-mod" data-mod="fin">
-      <span class="hub-ico">💰</span><span class="hub-t">Finanzas</span>
-      <span class="hub-s">Cuotas, deudas, pagos, gastos e ingresos</span><span class="hub-k">${esc(finSub)}</span>
+      <span class="hub-ico g">${IC.fin}</span><span class="hub-tx"><span class="hub-no">N.º 01</span><span class="hub-t">Finanzas</span>
+      <span class="hub-s">Cuotas, deudas, pagos y gastos</span><span class="hub-ks"><span class="hub-k">${soc} socios</span>${deuda ? `<span class="chip r">${clp(deuda)} deuda</span>` : ''}</span></span>
     </button>
     <button type="button" class="hub-mod" data-act="abrir-mod" data-mod="actas">
-      <span class="hub-ico">📄</span><span class="hub-t">Actas y acuerdos</span>
-      <span class="hub-s">Actas de asamblea, acuerdos y tareas</span><span class="hub-k">${esc(actSub)}${vencidas ? ` · <b style="color:var(--bad)">${vencidas} vencida(s)</b>` : ''}</span>
+      <span class="hub-ico b">${IC.doc}</span><span class="hub-tx"><span class="hub-no">N.º 02</span><span class="hub-t">Actas y acuerdos</span>
+      <span class="hub-s">Actas de asamblea y tareas</span><span class="hub-ks"><span class="hub-k">${live('actas').length} actas</span><span class="chip">${abiertas.length} tareas abiertas</span>${vencidas ? `<span class="chip r">${vencidas} vencida(s)</span>` : ''}</span></span>
     </button>
     <button type="button" class="hub-mod" data-act="abrir-mod" data-mod="avisos">
-      <span class="hub-ico">📢</span><span class="hub-t">Avisos y comunicados</span>
-      <span class="hub-s">Fechas de asambleas, actividades y plazos</span><span class="hub-k">${esc(avSub())}</span>
+      <span class="hub-ico y">${IC.meg}</span><span class="hub-tx"><span class="hub-no">N.º 03</span><span class="hub-t">Avisos</span>
+      <span class="hub-s">Asambleas, actividades y plazos</span><span class="hub-ks">${pa ? `<span class="hub-k chip a">${esc(pa.titulo)} · ${esc(fdate(pa.fecha).slice(0, 5))}</span>` : '<span class="hub-k">Sin fechas próximas</span>'}</span></span>
+    </button>
+    <button type="button" class="hub-mod" data-act="abrir-cal">
+      <span class="hub-ico v">${IC.cal}</span><span class="hub-tx"><span class="hub-no">N.º 04</span><span class="hub-t">Calendario</span>
+      <span class="hub-s">Eventos y registros por día</span><span class="hub-ks"><span class="hub-k">Hoy: ${nHoy} registro${nHoy === 1 ? '' : 's'}</span></span></span>
     </button>
   </div>`;
 };
@@ -4076,7 +4159,7 @@ function avisoWaTexto(a){
 ACT['av-wa'] = el=>{ const a = getById('avisos', el.dataset.id); if(a) window.open('https://wa.me/?text=' + encodeURIComponent(avisoWaTexto(a)), '_blank'); };
 
 function openAvisoForm(id, tipo){
-  const a = id ? JSON.parse(JSON.stringify(getById('avisos', id))) : { id: uid(), tipo: tipo || 'asamblea', titulo: '', fecha: '', hora: '', lugar: '', texto: '', publico: true, creado: todayISO() };
+  const a = id ? JSON.parse(JSON.stringify(getById('avisos', id))) : { id: uid(), tipo: tipo || (window._avFecha ? 'actividad' : 'asamblea'), titulo: '', fecha: window._avFecha || '', hora: '', lugar: '', texto: '', publico: true, creado: todayISO() };
   const m = openModal({
     wide: true, sticky: true,
     title: ()=> id ? 'Editar aviso' : 'Nuevo aviso',
@@ -4459,6 +4542,90 @@ VIEWS.ajustes.mount = function(v){
     renderView();
   };
 };
+
+
+/* =====================================================================
+   CALENDARIO: eventos que se marcan a mano (avisos) y registros que
+   aparecen solos (actas, plazos de tareas, pagos, gastos e ingresos).
+   ===================================================================== */
+['cal-mes', 'cal-dia', 'cal-hoy', 'cal-f', 'abrir-cal', 'cal-pago'].forEach(a=> ACT_LIBRES.add(a));
+const CAL_TIPOS = {
+  avisos: ['Eventos y avisos', '#d99a00'],
+  actas: ['Actas', '#2a68d1'],
+  tareas: ['Plazos de tareas', '#7b4bc4'],
+  pagos: ['Pagos de socios', '#2E7553'],
+  mov: ['Gastos e ingresos', '#c0392b'],
+};
+ui.calMes = ui.calMes || todayISO().slice(0, 7);
+ui.calDia = ui.calDia || todayISO();
+function calFiltros(){ let f = {}; try{ f = JSON.parse(lsGet('cs_cal_f', '{}')) || {}; }catch(e){} Object.keys(CAL_TIPOS).forEach(k=>{ if(f[k] === undefined) f[k] = true; }); return f; }
+function calItems(desde, hasta){
+  const f = calFiltros(), out = [];
+  const en = d=> d && d >= desde && d <= hasta;
+  if(f.avisos) live('avisos').filter(a=> en(a.fecha)).forEach(a=>{ const tp = (typeof TIPOS_AVISO !== 'undefined' && TIPOS_AVISO[a.tipo]) || ['📢', 'Aviso']; out.push({ d: a.fecha, k: 'avisos', ico: tp[0], t: (a.hora ? a.hora + ' · ' : '') + (a.titulo || tp[1]), s: tp[1] + (a.lugar ? ' · ' + a.lugar : ''), act: 'aviso-ver', id: a.id }); });
+  if(f.actas) live('actas').filter(a=> en(a.fecha)).forEach(a=> out.push({ d: a.fecha, k: 'actas', ico: '📄', t: a.titulo || a.tipo, s: 'Acta · ' + (a.tipo || ''), act: 'acta-ver', id: a.id }));
+  if(f.tareas) live('tareas').filter(t=> en(t.plazo)).forEach(t=> out.push({ d: t.plazo, k: 'tareas', ico: t.estado === 'cumplida' ? '✓' : '⏰', t: t.texto, s: 'Plazo de tarea · ' + (t.estado === 'cumplida' ? 'cumplida' : t.plazo < todayISO() ? 'vencida' : 'pendiente'), act: 'tarea-ver', id: t.id }));
+  if(f.pagos){
+    const porDia = {};
+    live('pagos').filter(p=> en(p.fecha)).forEach(p=> (porDia[p.fecha] = porDia[p.fecha] || []).push(p));
+    Object.entries(porDia).forEach(([d, ps])=>{
+      const tot = ps.reduce((a, p)=> a + (Number(p.monto) || 0), 0);
+      out.push({ d, k: 'pagos', ico: '💵', t: ps.length === 1 ? socioNomT(ps[0].socioId) + ' · ' + clp(tot) : ps.length + ' pagos · ' + clp(tot), s: 'Pagos de socios', act: ps.length === 1 ? 'ficha' : 'cal-pago', id: ps.length === 1 ? ps[0].socioId : d, sub: ps });
+    });
+  }
+  if(f.mov){
+    ['gastos', 'ingresos'].forEach(col=> live(col).filter(x=> en(x.fecha)).forEach(x=> out.push({ d: x.fecha, k: 'mov', ico: col === 'gastos' ? '🧾' : '📈', t: (x.item || '') + ' · ' + clp(x.monto), s: col === 'gastos' ? 'Gasto' : 'Ingreso', act: 'mv-editar', id: x.id, col })));
+  }
+  const ord = { avisos: 0, actas: 1, tareas: 2, pagos: 3, mov: 4 };
+  return out.sort((a, b)=> a.d.localeCompare(b.d) || ord[a.k] - ord[b.k] || String(a.t).localeCompare(String(b.t)));
+}
+function calItemRow(it){
+  const c = CAL_TIPOS[it.k][1];
+  return `<div class="row click cal-it" data-act="${it.act}" data-id="${esc(it.id)}"${it.col ? ` data-col="${it.col}"` : ''} style="cursor:pointer"><span class="cal-bar" style="background:${c}"></span><div class="main"><div class="title">${it.ico} ${esc(it.t)}</div><div class="sub">${esc(it.s)}</div></div><span class="dim">›</span></div>`;
+}
+VIEWS.calendario = function(){
+  const [y, m] = ui.calMes.split('-').map(Number);
+  const primero = new Date(y, m - 1, 1), dias = new Date(y, m, 0).getDate();
+  const off = (primero.getDay() + 6) % 7;   // semana parte el lunes
+  const desde = ui.calMes + '-01', hasta = ui.calMes + '-' + pad2(dias);
+  const items = calItems(desde, hasta), porDia = {};
+  items.forEach(it=> (porDia[it.d] = porDia[it.d] || []).push(it));
+  const hoy = todayISO(), f = calFiltros();
+  let celdas = '';
+  for(let i = 0; i < off; i++) celdas += '<div class="cal-c vacia"></div>';
+  for(let d = 1; d <= dias; d++){
+    const iso = ui.calMes + '-' + pad2(d), its = porDia[iso] || [];
+    const tipos = Array.from(new Set(its.map(x=> x.k)));
+    const top = its.filter(x=> x.k === 'avisos' || x.k === 'actas')[0];
+    celdas += `<button type="button" class="cal-c${iso === hoy ? ' hoy' : ''}${iso === ui.calDia ? ' sel' : ''}${its.length ? ' con' : ''}" data-act="cal-dia" data-d="${iso}">
+      <span class="cal-n">${d}</span>
+      ${top ? `<span class="cal-lab" style="background:${CAL_TIPOS[top.k][1]}">${esc(String(top.t).replace(/^\d\d:\d\d · /, ''))}</span>` : ''}
+      <span class="cal-dots">${tipos.map(k=> `<i style="background:${CAL_TIPOS[k][1]}"></i>`).join('')}</span></button>`;
+  }
+  const sel = calItems(ui.calDia, ui.calDia);
+  const titulo = MESES[m - 1].charAt(0).toUpperCase() + MESES[m - 1].slice(1) + ' ' + y;
+  return `<div class="card">
+    <div class="card-head"><h2>📅 Calendario</h2><button class="btn primary sm" data-act="aviso-nuevo" data-fecha="${ui.calDia}">+ Evento</button></div>
+    <div class="cal-nav"><button class="btn sm" data-act="cal-mes" data-v="-1" aria-label="Mes anterior">‹</button><b>${titulo}</b><button class="btn sm" data-act="cal-mes" data-v="1" aria-label="Mes siguiente">›</button><button class="btn ghost sm" data-act="cal-hoy">Hoy</button></div>
+    <div class="cal-g">${['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'].map(x=> `<div class="cal-h">${x}</div>`).join('')}${celdas}</div>
+    <div class="cal-ley">${Object.entries(CAL_TIPOS).map(([k, v])=> `<button type="button" class="cal-f${f[k] ? ' on' : ''}" data-act="cal-f" data-k="${k}"><i style="background:${v[1]}"></i>${v[0]}</button>`).join('')}</div>
+  </div>
+  <div class="card"><div class="card-head"><h2>${esc(fechaLarga(ui.calDia).replace(/^./, c=> c.toUpperCase()))}${ui.calDia === hoy ? ' · hoy' : ''}</h2><button class="btn sm" data-act="aviso-nuevo" data-fecha="${ui.calDia}">+ Agregar evento</button></div>
+    ${sel.length ? sel.map(calItemRow).join('') : '<div class="empty">Nada registrado este día.</div>'}
+  </div>`;
+};
+ACT['cal-mes'] = el=>{ const [y, m] = ui.calMes.split('-').map(Number); const d = new Date(y, m - 1 + Number(el.dataset.v), 1); ui.calMes = d.getFullYear() + '-' + pad2(d.getMonth() + 1); renderView(); };
+ACT['cal-hoy'] = ()=>{ ui.calMes = todayISO().slice(0, 7); ui.calDia = todayISO(); renderView(); };
+ACT['cal-dia'] = el=>{ ui.calDia = el.dataset.d; const y = window.scrollY; renderView(); window.scrollTo(0, y); const c = document.querySelectorAll('#view .card')[1]; if(c && window.innerWidth < 760) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+ACT['cal-f'] = el=>{ const f = calFiltros(); f[el.dataset.k] = !f[el.dataset.k]; lsSet('cs_cal_f', JSON.stringify(f)); renderView(); };
+ACT['abrir-cal'] = ()=>{ currentMod = 'avisos'; lsSet('cs_mod', 'avisos'); goTab('calendario'); };
+ACT['cal-pago'] = el=>{
+  const ps = live('pagos').filter(p=> p.fecha === el.dataset.id);
+  openModal({ title: ()=> 'Pagos del ' + fdate(el.dataset.id), body: ()=> ps.map(p=> `<div class="row click" data-act="ficha" data-id="${p.socioId}" style="cursor:pointer"><div class="main"><div class="title">${esc(socioNomT(p.socioId))}</div><div class="sub">${esc(p.medio || '')}${p.por ? ' · registró ' + esc(p.por) : ''}</div></div><div class="val ok">${clp(p.monto)}</div></div>`).join(''), foot: ()=> '<button class="btn" data-act="close-modal">Cerrar</button>' });
+};
+/* "+ Evento" desde el calendario abre el aviso con la fecha del día elegido */
+const _avNuevoCal = ACT['aviso-nuevo'];
+ACT['aviso-nuevo'] = el=>{ window._avFecha = el.dataset.fecha || ''; try{ _avNuevoCal(el); } finally { window._avFecha = ''; } };
 
 /* =====================================================================
    GOOGLE DRIVE (sincronización con tu cuenta de Google)
