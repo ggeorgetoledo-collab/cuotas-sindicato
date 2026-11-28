@@ -9,7 +9,7 @@
 <title>Portal del socio · Gestión Sindical</title>
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Silkscreen&display=swap">
 <style>
   :root{
     --primary:#2E7553; --primary-dark:#1F573D; --primary-light:#E6F2EC; --primary-line:#BFDCCD;
@@ -93,6 +93,28 @@
   .tk{ font-size:1.2rem; line-height:1; width:24px; text-align:center; }
   @media (prefers-color-scheme: dark){ .ptabs button.on{ color:#10141a; } }
   @media (prefers-color-scheme: dark){ .btn{ color:#10141a; } .brand i{ color:#10141a; } }
+
+  /* Estilo "Pantalla de estado" */
+  :root{ --ink:#16201b; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  @media (prefers-color-scheme: dark){ :root{ --ink:#000; } }
+  body, button, input{ font-family:"Chakra Petch", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1, h2, .num, .brand{ font-family:"Chakra Petch", sans-serif; }
+  .card, .tile{ border:2.5px solid var(--ink); box-shadow:4px 4px 0 var(--ink); border-radius:16px; }
+  .status{ border:2.5px solid var(--ink); box-shadow:4px 4px 0 var(--ink); }
+  .status.bad, .status.ok{ background:#132019; }
+  .status.ok{ color:#8ff5c3; } .status.bad{ color:#ffb3b3; }
+  .status h2{ font-family:"Silkscreen", monospace; font-weight:400; font-size:1.05rem; letter-spacing:.02em; }
+  .status .small{ color:#8ff5c3; font-family:var(--mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; }
+  .brand i, .brand img{ border:2px solid var(--ink); }
+  .chip{ border:1.5px solid var(--ink); }
+  .ptabs button{ border:2.5px solid var(--ink); border-radius:999px; box-shadow:0 3px 0 var(--ink); color:var(--text); }
+  .ptabs button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .btn{ border:2.5px solid var(--ink); border-radius:999px; box-shadow:0 3px 0 var(--ink); }
+  .btn.sec{ border:2px solid var(--ink); }
+  .ybtn{ border:2px solid var(--ink); }
+  .mcell{ border:1.5px solid var(--ink); }
+  .dchip{ border:2px solid var(--ink); }
+  .tile .lbl, h3, .acta h3{ font-family:var(--mono); text-transform:uppercase; letter-spacing:.06em; font-size:.72rem; }
 </style>
 </head>
 <body>
